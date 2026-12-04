@@ -16,6 +16,7 @@ Both images ship the runtime `act` needs *inside* the job container:
 - `bash` — the shell `act` uses for `run:` steps
 - `node` / `npm` — JavaScript actions (`actions/checkout`, `actions/setup-*`, …) are executed as `node <action>/dist/index.js`
 - `git`, `curl`, `unzip`, `xz` — required by `actions/checkout` and many action scripts
+- `sudo`, `coreutils` — expected by many actions; GNU tools instead of busybox applets
 
 ```sh
 act -P ubuntu-latest=ghcr.io/jershbytes/act-docker_images/ansible:latest

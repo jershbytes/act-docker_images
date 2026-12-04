@@ -5,7 +5,18 @@ FROM alpine:3.24
 #   bash: act runs workflow steps with `bash -e`
 #   nodejs/npm: JavaScript-based GitHub Actions (actions/checkout, setup-*, ...) run as `node <action>`
 #   git/curl/unzip/xz: required by actions/checkout and common action scripts
-RUN apk add --no-cache bash ca-certificates curl git nodejs npm unzip xz
+#   sudo/coreutils: expected by many actions and action scripts (GNU tools over busybox)
+RUN apk add --no-cache \
+        bash \
+        ca-certificates \
+        coreutils \
+        curl \
+        git \
+        nodejs \
+        npm \
+        sudo \
+        unzip \
+        xz
 
 LABEL MAINTAINER="Joshua Ross. <contact@rossjm.dev>"
 

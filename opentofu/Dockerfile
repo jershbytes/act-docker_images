@@ -3,6 +3,8 @@ FROM alpine:3.24
 # Install runtime dependencies for OpenTofu
 RUN apk add --no-cache curl git ca-certificates
 
+LABEL MAINTAINER="Joshua Ross. <contact@rossjm.dev>"
+
 # Download and install OpenTofu binary directly
 ARG OPENTOFU_VERSION=1.8.8
 RUN ARCH=$(uname -m) && \

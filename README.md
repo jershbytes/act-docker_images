@@ -6,7 +6,7 @@ This repository contains custom Dockerfiles and automated CI/CD workflows for bu
 
 | Image Name | Path / Directory | Base Image | Description | Registry / Tags |
 | :--- | :--- | :--- | :--- | :--- |
-| **OpenTofu** | [`opentofu/`](./opentofu) | `alpine:3.24` | Lightweight OpenTofu standalone installer image supporting multi-architecture builds (`amd64`, `arm64`). | `ghcr.io/<your-github-username>/<repo-name>:latest`<br>`ghcr.io/<your-github-username>/<repo-name>:sha-<commit>` |
+| **OpenTofu** | [`opentofu/`](./opentofu) | `alpine:3.24` | Lightweight OpenTofu standalone installer image supporting multi-architecture builds (`amd64`, `arm64`). | `ghcr.io/jershbytes/act-docker_images/tofu:sha-edd9f76`<br>`ghcr.io/jershbytes/act-docker_images/tofu:sha-edd9f76` |
 
 ## CI/CD Automation
 

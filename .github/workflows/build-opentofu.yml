@@ -1,11 +1,13 @@
 name: Build and Push OpenTofu Image
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'opentofu/Dockerfile'
-      - '.github/workflows/build-opentofu.yml'
+  schedule:
+    - cron: '0 12 * * 3'
+  paths:
+    - 'opentofu/Dockerfile'
+    - '.github/workflows/build-opentofu.yml'
+  branches:
+    - main
   workflow_dispatch:
 
 env:

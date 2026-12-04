@@ -1,0 +1,25 @@
+# Downloaded build artifacts / installer scripts
+**/install-opentofu.sh
+*.sh.sig
+*.pem
+*.pub
+
+# Local environment & secrets
+.env
+.env.*
+*.secret
+
+# OpenTofu / Terraform local files (if testing locally in the repo)
+**/.terraform/
+**/.tofu/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

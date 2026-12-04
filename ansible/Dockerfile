@@ -2,4 +2,19 @@ FROM alpine:3.24
 
 LABEL MAINTAINER="Joshua Ross. <contact@rossjm.dev>"
 
-RUN apk add --update --no-cache ansible bash openssh sshpass rsync py3-passlib
+# act runner baseline:
+#   nodejs/npm: JavaScript-based GitHub Actions (actions/checkout, setup-*, ...) run as `node <action>`
+#   git/curl/unzip/xz: required by actions/checkout and common action scripts
+RUN apk add --update --no-cache \
+        ansible \
+        bash \
+        curl \
+        git \
+        nodejs \
+        npm \
+        openssh \
+        sshpass \
+        rsync \
+        py3-passlib \
+        unzip \
+        xz

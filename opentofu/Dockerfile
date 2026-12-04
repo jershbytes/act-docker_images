@@ -1,7 +1,11 @@
 FROM alpine:3.24
 
-# Install runtime dependencies for OpenTofu
-RUN apk add --no-cache curl git ca-certificates
+# Install runtime dependencies for OpenTofu and for act as a runner image
+# act runner baseline:
+#   bash: act runs workflow steps with `bash -e`
+#   nodejs/npm: JavaScript-based GitHub Actions (actions/checkout, setup-*, ...) run as `node <action>`
+#   git/curl/unzip/xz: required by actions/checkout and common action scripts
+RUN apk add --no-cache bash ca-certificates curl git nodejs npm unzip xz
 
 LABEL MAINTAINER="Joshua Ross. <contact@rossjm.dev>"
 

@@ -6,8 +6,22 @@ This repository contains custom Dockerfiles and automated CI/CD workflows for bu
 
 | Image Name | Path / Directory | Base Image | Description | Registry / Tags |
 | :--- | :--- | :--- | :--- | :--- |
-| **OpenTofu** | [`opentofu/`](./opentofu) | `alpine:3.24` | Lightweight OpenTofu standalone installer image supporting multi-architecture builds (`amd64`, `arm64`). | `ghcr.io/jershbytes/act-docker_images/tofu:latest` | <br>
-| **Ansible** | [`ansible/`](./ansible) | `alpine:3.24` | Lightweight Ansible standalone installer image supporting multi-architecture builds (`amd64`, `arm64`). | `ghcr.io/jershbytes/act-docker_images/ansible:latest` |
+| **OpenTofu** | [`opentofu/`](./opentofu) | `alpine:3.24` | OpenTofu image usable as an `act` runner (includes `node`, `npm`, `git`, `bash`), multi-architecture (`amd64`, `arm64`). | `ghcr.io/jershbytes/act-docker_images/tofu:latest` | <br>
+| **Ansible** | [`ansible/`](./ansible) | `alpine:3.24` | Ansible image usable as an `act` runner (includes `node`, `npm`, `git`, `bash`), multi-architecture (`amd64`, `arm64`). | `ghcr.io/jershbytes/act-docker_images/ansible:latest` |
+
+## Using the images with `act`
+
+Both images ship the runtime `act` needs *inside* the job container:
+
+- `bash` — the shell `act` uses for `run:` steps
+- `node` / `npm` — JavaScript actions (`actions/checkout`, `actions/setup-*`, …) are executed as `node <action>/dist/index.js`
+- `git`, `curl`, `unzip`, `xz` — required by `actions/checkout` and many action scripts
+
+```sh
+act -P ubuntu-latest=ghcr.io/jershbytes/act-docker_images/ansible:latest
+```
+
+> **Note:** `actions/setup-node` downloads upstream glibc Node builds, which cannot execute on Alpine's musl libc. Use the preinstalled `node` (v24) instead of installing another version.
 
 
 ## CI/CD Automation
